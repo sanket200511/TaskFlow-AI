@@ -35,7 +35,7 @@ const rawEnvSchema = z.object({
     .transform((value) => (value === undefined ? undefined : value === 'true')),
   COOKIE_SAME_SITE: z.enum(['lax', 'strict', 'none']).optional(),
   GEMINI_API_KEY: z.string().optional(),
-  GEMINI_MODEL: z.string().default('gemini-2.0-flash'),
+  GEMINI_MODEL: z.string().default('gemini-3.8-flash'),
 });
 
 export interface AppEnv {
