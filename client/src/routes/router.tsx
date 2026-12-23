@@ -1,6 +1,9 @@
 import { createBrowserRouter } from 'react-router-dom';
-import { RootLayout } from '@/layouts/RootLayout';
+import { ProtectedRoute } from '@/features/auth/components/ProtectedRoute';
+import { LoginPage } from '@/features/auth/pages/LoginPage';
+import { RegisterPage } from '@/features/auth/pages/RegisterPage';
 import { StatusPage } from '@/features/status/StatusPage';
+import { RootLayout } from '@/layouts/RootLayout';
 
 export const router = createBrowserRouter([
   {
@@ -8,8 +11,21 @@ export const router = createBrowserRouter([
     element: <RootLayout />,
     children: [
       {
-        index: true,
-        element: <StatusPage />,
+        path: 'login',
+        element: <LoginPage />,
+      },
+      {
+        path: 'register',
+        element: <RegisterPage />,
+      },
+      {
+        element: <ProtectedRoute />,
+        children: [
+          {
+            index: true,
+            element: <StatusPage />,
+          },
+        ],
       },
     ],
   },
