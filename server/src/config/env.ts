@@ -34,6 +34,8 @@ const rawEnvSchema = z.object({
     .optional()
     .transform((value) => (value === undefined ? undefined : value === 'true')),
   COOKIE_SAME_SITE: z.enum(['lax', 'strict', 'none']).optional(),
+  GEMINI_API_KEY: z.string().optional(),
+  GEMINI_MODEL: z.string().default('gemini-2.0-flash'),
 });
 
 export interface AppEnv {
@@ -49,6 +51,8 @@ export interface AppEnv {
   COOKIE_DOMAIN?: string;
   COOKIE_SECURE: boolean;
   COOKIE_SAME_SITE: 'lax' | 'strict' | 'none';
+  GEMINI_API_KEY?: string;
+  GEMINI_MODEL: string;
 }
 
 export function validateEnv(input: NodeJS.ProcessEnv): AppEnv {
@@ -127,6 +131,8 @@ export function validateEnv(input: NodeJS.ProcessEnv): AppEnv {
     COOKIE_DOMAIN: cookieDomain,
     COOKIE_SECURE: data.COOKIE_SECURE ?? isProd,
     COOKIE_SAME_SITE: data.COOKIE_SAME_SITE ?? 'lax',
+    GEMINI_API_KEY: data.GEMINI_API_KEY?.trim() || undefined,
+    GEMINI_MODEL: data.GEMINI_MODEL,
   };
 }
 

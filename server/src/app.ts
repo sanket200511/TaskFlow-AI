@@ -6,7 +6,11 @@ import morgan from 'morgan';
 import { allowedOrigins, env } from './config/env.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { notFoundHandler } from './middleware/notFound.js';
+import { aiRouter } from './modules/ai/ai.routes.js';
+import { analyticsRouter } from './modules/analytics/analytics.routes.js';
 import { authRouter } from './modules/auth/auth.routes.js';
+import { categoryRouter } from './modules/categories/category.routes.js';
+import { taskRouter } from './modules/tasks/task.routes.js';
 import { userRouter } from './modules/users/user.routes.js';
 import { AppError } from './shared/AppError.js';
 
@@ -48,6 +52,10 @@ export function createApp() {
 
   app.use('/api/auth', authRouter);
   app.use('/api/users', userRouter);
+  app.use('/api/categories', categoryRouter);
+  app.use('/api/tasks', taskRouter);
+  app.use('/api/analytics', analyticsRouter);
+  app.use('/api/ai', aiRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
