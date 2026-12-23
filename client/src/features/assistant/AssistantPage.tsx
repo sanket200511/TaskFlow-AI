@@ -109,8 +109,8 @@ export function AssistantPage() {
               ) : null}
               <ol className="space-y-2 pt-1">
                 {breakdownMutation.data.subtasks.map((st, i) => (
-                  <li key={i} className="flex items-center justify-between gap-2 rounded-lg bg-white px-3 py-2 text-sm shadow-sm">
-                    <span className="text-slate-800">
+                  <li key={i} className="flex min-w-0 items-center justify-between gap-2 rounded-lg bg-white px-3 py-2 text-sm shadow-sm">
+                    <span className="min-w-0 break-words text-slate-800">
                       {st.order}. {st.title}
                     </span>
                     <span className="shrink-0 text-xs text-slate-500">{st.estimateMinutes}m</span>

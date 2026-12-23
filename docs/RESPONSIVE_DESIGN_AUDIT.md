@@ -1,0 +1,23 @@
+# Responsive Design Audit
+
+## Breakpoint Strategy
+Uses Tailwind CSS v4 mobile-first breakpoints (`sm: 640px`, `md: 768px`, `lg: 1024px`, `xl: 1280px`) verified across 8 target viewports:
+- `320×720` (Small mobile)
+- `375×812` (Standard mobile)
+- `430×932` (Large mobile)
+- `768×1024` (Small tablet)
+- `1024×768` (Large tablet)
+- `1280×800` (Laptop)
+- `1440×900` (Desktop)
+- `1920×1080` (Large desktop)
+
+## Targeted Changes Made
+- **`client/src/layouts/AppLayout.tsx`**: Added background body scroll lock (`document.body.style.overflow = 'hidden'`) when the mobile navigation drawer is open.
+- **`client/src/features/dashboard/DashboardPage.tsx`**: Updated KPI card grid to `grid-cols-1 sm:grid-cols-2 lg:grid-cols-5` so small 320px screens stack cleanly without cramping.
+- **`client/src/features/calendar/CalendarPage.tsx`**: Wrapped the 7-column monthly grid in `overflow-x-auto` with `min-w-[640px]` so task pills remain readable on small screens without causing page-level horizontal overflow.
+- **`client/src/features/assistant/AssistantPage.tsx`**: Added `min-w-0 break-words` to subtask rows so long AI-generated text wraps safely.
+
+## Automated Verification (`e2e/responsive.spec.ts`)
+- **Command:** `npx playwright test e2e/responsive.spec.ts`
+- **Result:** **1 passed (1.3m)** — all **7 authenticated routes × 8 viewports = 56 combinations** passed with zero page-level horizontal overflow (`scrollWidth <= clientWidth`), plus mobile drawer open/close interaction at `375×812`.
+- **Evidence screenshots:** Saved in `docs/responsive-evidence/` across `320px`, `375px`, `768px`, `1024px`, and `1440px`.
