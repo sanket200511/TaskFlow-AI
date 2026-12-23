@@ -8,6 +8,7 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "start": "node dist/server.js",
+    "seed:demo": "tsx src/scripts/seedDemo.ts",
     "test": "vitest run",
     "test:watch": "vitest"
   },

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { env } from '../../config/env.js';
 import { taskRepository } from '../tasks/task.repository.js';
 import { callGeminiIfConfigured } from './ai.provider.js';
 import type { GenerateDescriptionInput, TaskBreakdownInput } from './ai.validation.js';
@@ -43,7 +44,9 @@ export class AIService {
     return {
       source: 'fallback' as const,
       model: 'deterministic-template',
-      note: 'GEMINI_API_KEY is not configured. Returned a structured deterministic breakdown.',
+      note: env.GEMINI_API_KEY
+        ? 'Live Gemini provider was temporarily unavailable. Returned a structured deterministic breakdown.'
+        : 'GEMINI_API_KEY is not configured. Returned a structured deterministic breakdown.',
       subtasks: [
         {
           title: `Clarify scope and success criteria for "${input.title}"`,
@@ -88,7 +91,9 @@ export class AIService {
     return {
       source: 'fallback' as const,
       model: 'deterministic-template',
-      note: 'GEMINI_API_KEY is not configured. Returned a deterministic description template.',
+      note: env.GEMINI_API_KEY
+        ? 'Live Gemini provider was temporarily unavailable. Returned a deterministic description template.'
+        : 'GEMINI_API_KEY is not configured. Returned a deterministic description template.',
       description: `Complete "${input.title}" with clear scope, verified outputs, and documented progress. Break work into manageable steps, confirm all dependencies are addressed, and mark the task complete once reviewed.`,
     };
   }
