@@ -6,10 +6,8 @@ async function bootstrap(): Promise<void> {
   try {
     await connectDatabase();
   } catch (error) {
-    console.warn('Database connection failed during startup:', error);
-    if (env.NODE_ENV === 'production') {
-      process.exit(1);
-    }
+    console.error('Database connection failed during startup:', error);
+    process.exit(1);
   }
 
   const app = createApp();
