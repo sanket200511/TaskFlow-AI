@@ -105,14 +105,14 @@ export function KanbanPage() {
                     className="cursor-grab rounded-lg border border-slate-200 bg-white p-3.5 shadow-sm transition hover:shadow active:cursor-grabbing"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <p className="text-sm font-medium text-slate-900">{task.title}</p>
+                      <p className="min-w-0 break-words text-sm font-medium text-slate-900">{task.title}</p>
                       <button
                         type="button"
                         onClick={() => void deleteMutation.mutateAsync(task.id)}
-                        className="shrink-0 text-slate-400 hover:text-rose-600"
+                        className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600 md:min-h-0 md:min-w-0 md:p-1"
                         aria-label="Delete task"
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        <Trash2 className="h-4 w-4 md:h-3.5 md:w-3.5" />
                       </button>
                     </div>
                     {task.description ? (
@@ -127,6 +127,27 @@ export function KanbanPage() {
                           {new Date(task.dueDate).toLocaleDateString()}
                         </span>
                       ) : null}
+                    </div>
+                    <div className="mt-2.5 border-t border-slate-100 pt-2 md:hidden">
+                      <label className="sr-only" htmlFor={`kanban-status-${task.id}`}>
+                        Status for {task.title}
+                      </label>
+                      <select
+                        id={`kanban-status-${task.id}`}
+                        aria-label={`Change status for ${task.title}`}
+                        value={task.status}
+                        onChange={(e) =>
+                          void moveMutation.mutateAsync({
+                            id: task.id,
+                            status: e.target.value as TaskStatus,
+                          })
+                        }
+                        className="min-h-[44px] w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700 focus:border-indigo-500 focus:outline-none"
+                      >
+                        <option value="todo">To Do</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                      </select>
                     </div>
                   </div>
                 ))}

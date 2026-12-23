@@ -278,7 +278,7 @@ export function TasksPage() {
                     <button
                       type="button"
                       onClick={() => openEdit(task)}
-                      className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+                      className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-800 sm:min-h-0 sm:min-w-0"
                       aria-label="Edit task"
                     >
                       <Pencil className="h-4 w-4" />
@@ -290,7 +290,7 @@ export function TasksPage() {
                           void deleteMutation.mutateAsync(task.id);
                         }
                       }}
-                      className="rounded-lg p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-600"
+                      className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-600 sm:min-h-0 sm:min-w-0"
                       aria-label="Delete task"
                     >
                       <Trash2 className="h-4 w-4" />

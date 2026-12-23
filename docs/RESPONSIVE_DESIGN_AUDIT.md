@@ -29,7 +29,7 @@ Uses Tailwind CSS v4 mobile-first breakpoints (`sm: 640px`, `md: 768px`, `lg: 10
 - `kanban-768px-tablet.png`: 3 columns (`To Do: 5`, `In Progress: 3`, `Completed: 4`) render cleanly side by side.
 - `assistant-1440px-desktop.png`: Clean 2-column layout with Productivity Suggestions and Smart Priority Queue (`Score 80` down to `40`).
 
-## Accessibility & Remaining Limitations
+## Accessibility & Mobile Interaction Polish
 - Semantic `<nav>`, `<main>`, `<header>`, `<button aria-label>`, and keyboard-focusable controls are used across layouts; mobile drawer locks background scrolling.
-- Small task action icons (`Pencil`/`Trash2`) on mobile cards use compact padding and can be enlarged further in a future accessibility pass if strict 44×44px targets are required.
-- HTML5 drag-and-drop on Kanban is desktop/pointer-first; mobile users can also update status from My Tasks.
+- Task card edit/delete controls in **My Tasks** and delete controls in **Kanban** now use `min-h-[44px] min-w-[44px]` touch targets on mobile without enlarging desktop controls.
+- **Kanban** now includes an accessible mobile status selector (`<select aria-label="Change status for ...">`, `min-h-[44px]`, `md:hidden`) reusing the existing optimistic `moveMutation`, while preserving desktop HTML5 drag-and-drop.
