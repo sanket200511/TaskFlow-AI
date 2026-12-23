@@ -1,6 +1,16 @@
+import { z } from 'zod';
 import { taskRepository } from '../tasks/task.repository.js';
 import { callGeminiIfConfigured } from './ai.provider.js';
 import type { GenerateDescriptionInput, TaskBreakdownInput } from './ai.validation.js';
+
+const aiSubtaskSchema = z.object({
+  title: z.string().min(1).max(200),
+  priority: z.enum(['low', 'medium', 'high']).default('medium'),
+  estimateMinutes: z.number().int().min(5).max(480).default(30),
+  order: z.number().int().min(1).default(1),
+});
+
+const aiSubtaskListSchema = z.array(aiSubtaskSchema).min(1).max(6);
 
 export class AIService {
   async breakdownTask(input: TaskBreakdownInput) {
@@ -17,12 +27,12 @@ export class AIService {
     if (aiResult) {
       try {
         const cleaned = aiResult.text.replace(/^```json\s*|\s*```$/g, '').trim();
-        const parsed = JSON.parse(cleaned);
-        if (Array.isArray(parsed) && parsed.length > 0) {
+        const parsed = aiSubtaskListSchema.safeParse(JSON.parse(cleaned));
+        if (parsed.success) {
           return {
             source: 'gemini' as const,
             model: aiResult.model,
-            subtasks: parsed.slice(0, 6),
+            subtasks: parsed.data,
           };
         }
       } catch {
