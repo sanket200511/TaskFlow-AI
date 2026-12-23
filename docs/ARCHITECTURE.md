@@ -44,3 +44,6 @@ taskflow-ai/
 3. **Explicit CORS with Credentials**: Origins are read from `CORS_ORIGIN` and validated explicitly rather than using `*`, preparing for secure HTTP-only authentication cookies.
 4. **Fail-Fast Environment Validation**: `server/src/config/env.ts` validates environment variables using Zod at startup.
 5. **Independent TypeScript Configs**: `client/` uses bundler module resolution for Vite, while `server/` uses `NodeNext` for Node.js ESM compatibility.
+6. **Cookie-Based JWT Auth + Refresh Rotation**: Access tokens (short-lived) and refresh tokens (DB-backed SHA-256 hashes) are issued exclusively via HTTP-only cookies with `HS256` algorithm enforcement.
+7. **CSRF Defense**: State-changing routes validate `Origin` (falling back to `Referer`) against `CSRF_TRUSTED_ORIGINS` independently of CORS.
+8. **Fail-Closed Production Startup**: In production, `server.ts` exits if MongoDB fails to connect, and `env.ts` rejects missing, weak, duplicate, or placeholder JWT secrets and requires `COOKIE_SECURE=true`.

@@ -6,16 +6,16 @@ An AI-powered Task and Productivity Management System built as a Graduate Softwa
 
 ## Current Implementation Status
 
-**Phase 1 – Repository Foundation & Architecture Establishment (Complete)**
+**Phase 2 – Security Hardening, Authentication & Identity Management (Complete)**
 
-- npm workspaces monorepo (`client` and `server`)
-- React + Vite + TypeScript + Tailwind CSS frontend with React Router, TanStack Query, Lucide React, and Recharts
-- Express + TypeScript backend with modular monolith structure, Zod environment validation, Helmet, explicit CORS, request logging, centralized error handling, 404 handler, and graceful shutdown
-- `GET /api/health` endpoint and frontend status verification page
-- Vitest, Supertest, and React Testing Library configured with initial smoke tests
-- ESLint and Prettier configured at the workspace root
+- npm workspaces monorepo (`client` and `server`) with hardened Zod environment validation
+- MongoDB + Mongoose `User` and `RefreshSession` models (bcrypt password hashing, SHA-256 refresh token hashes, TTL cleanup)
+- Authentication APIs (`/api/auth/register`, `/api/auth/login`, `/api/auth/me`, `/api/auth/refresh`, `/api/auth/logout`) and `/api/users/me`
+- Secure HTTP-only cookie authentication (`HS256` explicit algorithm), refresh token rotation with reuse detection, and Origin-based CSRF protection
+- Frontend authentication pages (`/login`, `/register`), protected routes, and session restoration with TanStack Query (no tokens in `localStorage`/`sessionStorage`)
+- Automated tests across backend (Vitest + Supertest) and frontend (Vitest + React Testing Library)
 
-No business CRUD features or AI endpoints have been implemented yet.
+Task CRUD, categories, analytics, and AI features are planned for upcoming phases.
 
 ## Planned Features (Upcoming Phases)
 
