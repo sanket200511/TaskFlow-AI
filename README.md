@@ -86,6 +86,56 @@ npm run format:check
 npm test
 ```
 
+## Screenshots
+
+| Login | Dashboard |
+| --- | --- |
+| ![Login](screenshots/01-login.png) | ![Dashboard](screenshots/02-dashboard.png) |
+
+| My Tasks | Kanban Board |
+| --- | --- |
+| ![My Tasks](screenshots/03-task-management.png) | ![Kanban Board](screenshots/04-kanban.png) |
+
+| Calendar | Categories |
+| --- | --- |
+| ![Calendar](screenshots/05-calendar.png) | ![Categories](screenshots/06-categories.png) |
+
+| AI Assistant | Profile & Settings |
+| --- | --- |
+| ![AI Assistant](screenshots/07-ai-assistant.png) | ![Settings](screenshots/08-settings.png) |
+
+| Mobile Dashboard |
+| --- |
+| ![Mobile Dashboard](screenshots/09-mobile-dashboard.png) |
+
+## Demo Data Seeding
+
+Populate a dedicated demo account (idempotent; only resets records owned by that demo user):
+
+```bash
+# Optionally set DEMO_USER_EMAIL, DEMO_USER_PASSWORD, DEMO_USER_NAME in your local .env
+npm run seed:demo --workspace=server
+```
+
+## Testing Commands
+
+```bash
+# Unit & API tests (Vitest + Supertest + React Testing Library)
+npm test
+
+# End-to-end browser tests (Playwright Chromium)
+npx playwright install chromium
+npm run test:e2e
+```
+
+## AI Provider & Fallback
+
+TaskFlow AI integrates with Google Gemini server-side using `GEMINI_API_KEY` and `GEMINI_MODEL` (`gemini-3.8-flash`). Requests enforce a 10-second timeout and strict Zod output validation. When `GEMINI_API_KEY` is unset or the provider is temporarily unavailable, the backend returns a clearly labeled deterministic fallback (`source: "fallback"`, `model: "deterministic-template"`).
+
+## Draft AI Usage Disclosure
+
+*(To be reviewed and personally confirmed by the student before submission)*: AI coding assistance was used during development for scaffolding, implementation, debugging, test authoring, and documentation review.
+
 ## Contribution Guidelines
 
 - Follow conventional commits (`feat:`, `fix:`, `chore:`, `docs:`, `test:`).
