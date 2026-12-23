@@ -38,6 +38,6 @@
 8. **Settings (`/settings`) & Mobile**: Show profile, resize to mobile width, and sign out.
 
 ## Remaining Student Actions Before Submitting
-1. Review and personally confirm the **AI usage disclosure** and **independent-work confirmation** statement in your submission form.
-2. Replace the **SyncSaS Technologies GitHub organization URL** placeholder in `README.md` once confirmed.
-3. Record and attach the optional 2–3 minute demo video.
+- [x] AI usage disclosure added to `README.md` (confirmed by student)
+- [ ] Replace the **SyncSaS Technologies GitHub organization URL** placeholder in `README.md` once confirmed.
+- [ ] Record and attach the optional 2–3 minute demo video.

@@ -26,7 +26,7 @@
 | No committed `.env` or secrets | PASS | `git ls-files .env` returned empty; `.gitignore:11:.env` confirmed |
 | Typecheck, Lint, Build | PASS | All passed on `3425566` with zero errors/warnings |
 | SyncSaS GitHub org URL | PARTIAL | Placeholder retained in `README.md` until official URL is confirmed |
-| AI usage disclosure & independent-work confirmation | MISSING (Student Action) | Must be written and confirmed personally by the student before final submission |
+| AI usage disclosure | PASS | Added to `README.md` with student's wording |
 | Demo video | MISSING (Optional / Recommended) | Recording script provided below |
 
 ## Demo Video Recording Script (2–3 Minutes)

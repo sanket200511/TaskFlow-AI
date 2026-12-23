@@ -132,9 +132,18 @@ npm run test:e2e
 
 TaskFlow AI integrates with Google Gemini server-side using `GEMINI_API_KEY` and `GEMINI_MODEL` (`gemini-3.8-flash`). Requests enforce a 10-second timeout and strict Zod output validation. When `GEMINI_API_KEY` is unset or the provider is temporarily unavailable, the backend returns a clearly labeled deterministic fallback (`source: "fallback"`, `model: "deterministic-template"`).
 
-## Draft AI Usage Disclosure
+## AI Usage Disclosure
 
-*(To be reviewed and personally confirmed by the student before submission)*: AI coding assistance was used during development for scaffolding, implementation, debugging, test authoring, and documentation review.
+AI-assisted tools, including ChatGPT and Antigravity, were used during the development of TaskFlow AI.
+
+Their assistance included:
+- Planning the application architecture and technical implementation.
+- Generating and refining code for frontend and backend modules.
+- Debugging, reviewing, and improving implementation.
+- Preparing documentation and project setup instructions.
+- Assisting with test development and browser acceptance verification.
+
+I reviewed the generated implementation, performed application testing, and used the resulting feedback to refine the project. AI tools were used as development assistance rather than being represented as independent human contributors.
 
 ## Contribution Guidelines
 
