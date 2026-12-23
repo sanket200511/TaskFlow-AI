@@ -21,3 +21,15 @@ Uses Tailwind CSS v4 mobile-first breakpoints (`sm: 640px`, `md: 768px`, `lg: 10
 - **Command:** `npx playwright test e2e/responsive.spec.ts`
 - **Result:** **1 passed (1.3m)** — all **7 authenticated routes × 8 viewports = 56 combinations** passed with zero page-level horizontal overflow (`scrollWidth <= clientWidth`), plus mobile drawer open/close interaction at `375×812`.
 - **Evidence screenshots:** Saved in `docs/responsive-evidence/` across `320px`, `375px`, `768px`, `1024px`, and `1440px`.
+
+## Visual Inspection Findings (Representative Screenshots Reviewed)
+- `dashboard-320px-mobile.png`: Single-column KPI stack (`12`, `4`, `3`, `4`), clean mobile header, no overlap or clipping.
+- `tasks-320px-mobile.png`: Stacked search/filter controls, readable cards, clean pill wrapping.
+- `calendar-375px-mobile.png`: Scrollable 7-column card wrapper prevents page-level overflow; task pills clearly color-coded (completed/overdue/active).
+- `kanban-768px-tablet.png`: 3 columns (`To Do: 5`, `In Progress: 3`, `Completed: 4`) render cleanly side by side.
+- `assistant-1440px-desktop.png`: Clean 2-column layout with Productivity Suggestions and Smart Priority Queue (`Score 80` down to `40`).
+
+## Accessibility & Remaining Limitations
+- Semantic `<nav>`, `<main>`, `<header>`, `<button aria-label>`, and keyboard-focusable controls are used across layouts; mobile drawer locks background scrolling.
+- Small task action icons (`Pencil`/`Trash2`) on mobile cards use compact padding and can be enlarged further in a future accessibility pass if strict 44×44px targets are required.
+- HTML5 drag-and-drop on Kanban is desktop/pointer-first; mobile users can also update status from My Tasks.
