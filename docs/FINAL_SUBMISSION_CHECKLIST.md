@@ -34,7 +34,7 @@
 4. **Kanban (`/kanban`)**: Drag a task between columns and refresh to prove Atlas persistence.
 5. **Calendar (`/calendar`)**: Navigate months and show scheduled/overdue tasks.
 6. **Categories (`/categories`)**: Show color-coded categories (`Development`, `Learning`, `Work`, `Personal`).
-7. **AI Assistant (`/assistant`)**: Run Task Breakdown (note transparent fallback label when Gemini times out) and show Smart Priority Queue.
+7. **AI Assistant (`/assistant`)**: Run Task Breakdown (shows `Source: gemini (gemini-3.5-flash-lite)` when live, or transparent fallback if unavailable) and show Smart Priority Queue.
 8. **Settings (`/settings`) & Mobile**: Show profile, resize to mobile width, and sign out.
 
 ## Remaining Student Actions Before Submitting

@@ -20,7 +20,7 @@
 | Kanban Board (drag-and-drop + optimistic updates) | PASS | `client/src/features/kanban/KanbanPage.tsx` |
 | Calendar (monthly view + month navigation) | PASS | `client/src/features/calendar/CalendarPage.tsx` |
 | Profile & Settings | PASS | `client/src/features/settings/SettingsPage.tsx` |
-| AI Assistant (Gemini provider + fallback) | PARTIAL | Provider abstraction, 10s timeout, Zod validation, and clearly labeled deterministic fallback are complete. Live Gemini requests timed out at 30s in this network environment. |
+| AI Assistant (Gemini provider + fallback) | PASS | Live `gemini-3.5-flash-lite` verified (`200 OK`, Zod-validated JSON output, `source: "gemini"`); deterministic fallback remains active on outage |
 | Automated unit, API & E2E tests | PASS | `npm test` (20/20 passed), `npm run test:e2e` (1/1 passed in Chromium `161.0.8219.4`) |
 | Genuine screenshots (9) | PASS | `screenshots/01-login.png` … `screenshots/09-mobile-dashboard.png` |
 | No committed `.env` or secrets | PASS | `git ls-files .env` returned empty; `.gitignore:11:.env` confirmed |

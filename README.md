@@ -130,7 +130,7 @@ npm run test:e2e
 
 ## AI Provider & Fallback
 
-TaskFlow AI integrates with Google Gemini server-side using `GEMINI_API_KEY` and `GEMINI_MODEL` (`gemini-3.8-flash`). Requests enforce a 10-second timeout and strict Zod output validation. When `GEMINI_API_KEY` is unset or the provider is temporarily unavailable, the backend returns a clearly labeled deterministic fallback (`source: "fallback"`, `model: "deterministic-template"`).
+TaskFlow AI integrates with Google Gemini server-side using `GEMINI_API_KEY` and `GEMINI_MODEL` (`gemini-3.5-flash-lite`, verified live with HTTP `200 OK` and Zod-validated JSON output). Requests enforce a 10-second timeout and strict Zod output validation. When `GEMINI_API_KEY` is unset or the provider is temporarily unavailable, the backend returns a clearly labeled deterministic fallback (`source: "fallback"`, `model: "deterministic-template"`).
 
 ## AI Usage Disclosure
 
