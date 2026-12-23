@@ -6,6 +6,7 @@ import { categoryRepository } from '../src/modules/categories/category.repositor
 import type { CategoryDocument } from '../src/modules/categories/category.types.js';
 import { taskRepository } from '../src/modules/tasks/task.repository.js';
 import type { TaskDocument } from '../src/modules/tasks/task.types.js';
+import * as aiProvider from '../src/modules/ai/ai.provider.js';
 import {
   ACCESS_COOKIE_NAME,
   signAccessToken,
@@ -121,6 +122,7 @@ describe('Tasks, Categories & AI APIs', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
     setupStores();
+    vi.spyOn(aiProvider, 'callGeminiIfConfigured').mockResolvedValue(null);
   });
 
   it('rejects unauthenticated access to protected endpoints', async () => {
